@@ -26,6 +26,12 @@ For more information about configuration options, please visit the Wiki https://
   border-radius: 8px;
   border: 1px solid var(--bg-color2);
 }
+.cpu-widget .widget-container .label.status-high {
+  color: var(--yellow);
+}
+.cpu-widget .widget-container .label.status-critical {
+  color: var(--red);
+}
 /* Global styles for ToolTip */
 .tooltip {
   background-color: var(--bg-color1);

@@ -49,18 +49,7 @@ bars:
       - "memory"
       - "notifications"
 widgets:
-  home:
-    type: "yasb.home.HomeWidget"
-    options:
-      label: "<span>\udb81\udf17</span>"
-      menu_list:
-      - { title: "User Home", path: "~" }
-      - { title: "Download", path: "~\\Downloads" }
-      - { title: "Documents", path: "~\\Documents" }
-      - { title: "Pictures", path: "~\\Pictures" }
-      system_menu: true
-      power_menu: true
-      blur: false
+
   media:
     type: "yasb.media.MediaWidget"
     options:
@@ -102,7 +91,7 @@ widgets:
         offset: [ 1, 1 ]
       scrolling_label:
         enabled: true
-        update_interval_ms: 50
+        update_interval_ms: 120
         style: "left"  # can be "left", "right", "bounce", "bounce-ease"
         separator: " | "
         label_padding: 1
@@ -215,34 +204,6 @@ widgets:
       callbacks:
         on_left: "toggle_mute"
         on_right: "exec cmd.exe /c start ms-settings:sound"
-  microphone:
-    type: "yasb.microphone.MicrophoneWidget"
-    options:
-      label: "<span>{icon}</span> {level}"
-      label_alt: "<span>{icon}</span> {level}%"
-      icons:
-        normal: "\udb80\udf6c"
-        muted: "\udb80\udf6d"
-      callbacks:
-        on_left: "toggle_mute"
-        on_middle: "toggle_label"
-        on_right: "exec cmd.exe /c start ms-settings:sound"
-  power_menu:
-    type: "yasb.power_menu.PowerMenuWidget"
-    options:
-      label: "\uf011"
-      uptime: True
-      blur: False
-      blur_background: True
-      animation_duration: 200
-      button_row: 5
-      buttons:
-        shutdown: ["\uf011", "Shut Down"]
-        restart: ["\uead2", "Restart"]
-        signout: ["\udb80\udf43", "Sign out"]
-        hibernate: ["\uf28e", "Hibernate"]
-        sleep: ["\u23fe", "Sleep"]
-        cancel: ["", "Cancel"]
   notifications:
     type: "yasb.notifications.NotificationsWidget"
     options:
@@ -288,36 +249,25 @@ widgets:
     type: "yasb.cpu.CpuWidget"
     options:
       label: "<span>\uf4bc</span> {info[percent][total]}%"
-      label_alt: "<span>\uf437</span> {info[histograms][cpu_percent]}"
-      update_interval: 2000
+      label_alt: "<span>\uf437</span> {info[percent][core]}" # per-core %, spot a maxed-out core at a glance
+      update_interval: 5000
       cpu_thresholds:
         low: 25
         medium: 50
         high: 90
-      histogram_icons:
-        - "\u2581" # 0%
-        - "\u2581" # 10%
-        - "\u2582" # 20%
-        - "\u2583" # 30%
-        - "\u2584" # 40%
-        - "\u2585" # 50%
-        - "\u2586" # 60%
-        - "\u2587" # 70%
-        - "\u2588" # 80%+
-      histogram_num_columns: 8
       callbacks:
         on_right: "exec cmd /c Taskmgr"
       label_shadow:
-        enabled: true
+        enabled: false
         color: "black"
         radius: 3
         offset: [ 1, 1 ]
   gpu:
     type: "yasb.gpu.GpuWidget"
     options:
-      label: "<span>\uf4bc</span> {info[utilization]}%"
-      label_alt: "<span>\uf4bc</span> {info[temp]}°C | {info[mem_used]} / {info[mem_total]}"
-      update_interval: 2000
+      label: "<span></span> {info[utilization]}%"
+      label_alt: "<span></span> {info[temp]}°C | {info[mem_used]} / {info[mem_total]}"
+      update_interval: 5000
       gpu_thresholds:
         low: 25
         medium: 50
@@ -355,7 +305,7 @@ widgets:
         - "\u2587" # 70%
         - "\u2588" # 80%+
       label_shadow:
-        enabled: true
+        enabled: false
         color: "black"
         radius: 3
         offset: [ 1, 1 ]
