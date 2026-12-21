@@ -114,7 +114,6 @@ widgets:
     type: "yasb.clock.ClockWidget"
     options:
       label: "{%a, %d/%m %b %H:%M:%S}"
-      label_alt: "{%A, %d/%m %B %Y %H:%M:%S}"
       timezones: []
       calendar:
         blur: false
@@ -123,14 +122,14 @@ widgets:
         direction: "down"
       callbacks:
         on_left: "toggle_calendar"
-        on_right: "toggle_label"
+        on_right: ""
   glazewm_workspaces:
     type: "glazewm.workspaces.GlazewmWorkspacesWidget"
     options:
       offline_label: "GlazeWM Offline"
-      hide_empty_workspaces: true
+      hide_empty_workspaces: false
       hide_if_offline: true
-      enable_scroll_switching: true
+      enable_scroll_switching: false
       btn_shadow:
         enabled: true
         color: "black"
@@ -248,8 +247,8 @@ widgets:
   cpu:
     type: "yasb.cpu.CpuWidget"
     options:
-      label: "<span>\uf4bc</span> {info[percent][total]}%"
-      label_alt: "<span>\uf437</span> {info[percent][core]}" # per-core %, spot a maxed-out core at a glance
+      label: "[CPU] {info[percent][total]}%"
+      label_alt: "[CPU] {info[percent][core]}" # per-core %, spot a maxed-out core at a glance
       update_interval: 5000
       cpu_thresholds:
         low: 25
@@ -265,8 +264,8 @@ widgets:
   gpu:
     type: "yasb.gpu.GpuWidget"
     options:
-      label: "<span></span> {info[utilization]}%"
-      label_alt: "<span></span> {info[temp]}°C | {info[mem_used]} / {info[mem_total]}"
+      label: "[GPU] {info[utilization]}%"
+      label_alt: "[GPU] {info[temp]}°C | {info[mem_used]} / {info[mem_total]}"
       update_interval: 5000
       gpu_thresholds:
         low: 25
