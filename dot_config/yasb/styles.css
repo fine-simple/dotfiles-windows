@@ -375,15 +375,12 @@
 /* Clock */
 
 .clock-widget .widget-container {
-    background-color: var(--accent);
-    border: 1px solid var(--accent);
     border-radius: var(--border-radius2);
     margin: 1px 1px;
     padding: 2 4px;
 }
 
 .clock-widget .label {
-    color: var(--accentText);
     margin: 0 2px;
 }
 
