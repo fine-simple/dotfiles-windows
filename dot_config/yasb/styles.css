@@ -1772,11 +1772,12 @@ which is 16 pixels same as the other sections. */
 
 .glazewm-workspaces {
   margin: 0;
-  padding: 2px;
+  padding: 4px;
 }
 
 .glazewm-workspaces .ws-btn {
   padding: 2px 8px;
+  margin: 0 2px;
   border-radius: var(--border-radius);
 }
 
